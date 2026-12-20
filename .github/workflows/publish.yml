@@ -7,14 +7,18 @@ on:
 
 concurrency: publish
 
+env:
+  # Publish the starter after the packages it installs.
+  NPM_PACKAGES: '@nkzw/remdx @nkzw/vite-plugin-remdx create-remdx'
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: Release
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     permissions:
       contents: read
-      id-token: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,4 +36,56 @@ jobs:
       - run: vp install --frozen-lockfile
       - run: vp run build
       - run: vp run test:all
-      - run: vp pm publish -r --filter './packages/*' --access public --no-git-checks
+
+      - name: Pack npm packages
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/packages"
+          for name in $NPM_PACKAGES; do
+            vp pm pack --filter "$name" --out "$RUNNER_TEMP/packages/${name##*/}.tgz"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: upload
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: Release
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: packages
+          merge-multiple: true
+
+      - name: Verify and publish the packed packages
+        shell: bash
+        run: |
+          for name in $NPM_PACKAGES; do
+            archive="./packages/${name##*/}.tgz"
+            tar -xOf "$archive" package/package.json | jq -e --arg name "$name" '
+              .name == $name and .private != true and ("v" + .version == env.GITHUB_REF_NAME)
+            ' > /dev/null
+          done
+          for name in $NPM_PACKAGES; do
+            archive="./packages/${name##*/}.tgz"
+            if ! npm publish "$archive" --access public --ignore-scripts; then
+              # A retry may encounter packages already published by this run.
+              integrity=$(npm view "$name@${GITHUB_REF_NAME#v}" dist.integrity)
+              test "$integrity" = "sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+            fi
+          done
