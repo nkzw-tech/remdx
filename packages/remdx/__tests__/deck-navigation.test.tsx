@@ -148,6 +148,32 @@ test.each([
   expect(event.defaultPrevented).toBe(true);
 });
 
+test('rapid repeated backward navigation moves once per key without queueing steps', async () => {
+  await mount('/slide-3');
+  await act(async () => {
+    for (let index = 0; index < 4; index++) {
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'ArrowLeft' }),
+      );
+    }
+  });
+  expect(activeSlide().querySelector('p')?.textContent).toBe('First');
+  expect(window.location.pathname).toBe('/slide-1');
+});
+
+test('rapid repeated forward navigation moves once per key without queueing steps', async () => {
+  await mount('/slide-1');
+  await act(async () => {
+    for (let index = 0; index < 4; index++) {
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'ArrowRight' }),
+      );
+    }
+  });
+  expect(activeSlide().querySelector('p')?.textContent).toBe('Third');
+  expect(window.location.pathname).toBe('/slide-3');
+});
+
 test.each([
   ['input', {}],
   ['textarea', {}],

@@ -19,8 +19,6 @@ type DeckContextType = {
   pendingView: DeckView;
   regressSlide(): void;
   slideCount: number;
-  stepBackward(): void;
-  stepForward(): void;
   transition: SlideTransition;
 };
 
@@ -62,9 +60,7 @@ export default function Deck({
     pendingView,
     regressSlide,
     skipTo,
-    stepBackward,
-    stepForward,
-  } = useDeckState();
+  } = useDeckState(slides.length);
 
   const [backdropRef, fitAspectRatioStyle] = useAspectRatioFitting(aspectRatio);
 
@@ -72,13 +68,13 @@ export default function Deck({
     (event: SwipeEventData) => {
       if (navigator.maxTouchPoints >= 1) {
         if (event.dir === 'Left') {
-          stepForward();
+          advanceSlide();
         } else if (event.dir === 'Right') {
           regressSlide();
         }
       }
     },
-    [regressSlide, stepForward],
+    [advanceSlide, regressSlide],
   );
 
   const goToSlide = useCallback(
@@ -99,10 +95,10 @@ export default function Deck({
       () => ({
         firstSlide: () => goToSlide(0),
         lastSlide: () => goToSlide(slides.length - 1),
-        nextSlide: stepForward,
-        previousSlide: stepBackward,
+        nextSlide: advanceSlide,
+        previousSlide: regressSlide,
       }),
-      [goToSlide, slides.length, stepForward, stepBackward],
+      [advanceSlide, goToSlide, regressSlide, slides.length],
     ),
   );
 
@@ -143,8 +139,6 @@ export default function Deck({
       pendingView,
       regressSlide,
       slideCount: slides.length,
-      stepBackward,
-      stepForward,
       transition,
     }),
     [
@@ -159,8 +153,6 @@ export default function Deck({
       pendingView,
       regressSlide,
       slides.length,
-      stepBackward,
-      stepForward,
       transition,
     ],
   );
