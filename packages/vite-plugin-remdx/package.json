@@ -5,7 +5,8 @@
   "author": "Christoph Nakazawa <christoph.pojer@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git://github.com/cpojer/remdx.git"
+    "url": "git+https://github.com/nkzw-tech/remdx.git",
+    "directory": "packages/vite-plugin-remdx"
   },
   "type": "module",
   "main": "index.mjs",

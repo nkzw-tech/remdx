@@ -5,15 +5,14 @@
   "author": "Christoph Nakazawa <christoph.pojer@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git://github.com/cpojer/remdx.git"
+    "url": "git+https://github.com/nkzw-tech/remdx.git"
   },
   "type": "module",
   "scripts": {
     "build": "vp run create-remdx#build && vp run @nkzw/remdx#build && vp run @nkzw/vite-plugin-remdx#build",
     "dev": "cd examples/tokyo && vp dev",
     "dev:setup": "vp install",
-    "prepare": "vp config",
-    "ship": "vp run build && vp check && vp test && vp pm publish -r --access public"
+    "prepare": "vp config"
   },
   "devDependencies": {
     "@nkzw/eslint-plugin": "^2.0.0",

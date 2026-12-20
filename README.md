@@ -153,13 +153,9 @@ This replaces the React Spring transition API. Move the old `from` and `enter` s
 
 ## Releasing
 
-After updating the package versions and committing your changes on `main`, run:
-
-```bash
-vp run ship
-```
-
-This builds the three packages, runs formatting, lint, type checks, and tests, then publishes the public workspace packages to npm. The private root and example packages are skipped. Any build or check failure stops the release before publishing.
+Update the root and package versions together, commit to `main`, and push a matching `vX.Y.Z` tag.
+The [Publish workflow](.github/workflows/publish.yml) checks the versions, builds and tests the packages,
+then publishes `create-remdx`, `@nkzw/remdx`, and `@nkzw/vite-plugin-remdx` to npm.
 
 ## Context & Decisions
 
