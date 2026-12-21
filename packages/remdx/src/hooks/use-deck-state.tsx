@@ -85,9 +85,12 @@ export function deckReducer(state: DeckState, { payload = {}, type }: ReducerAct
       };
     case 'COMMIT_TRANSITION': {
       const pendingView = { ...state.pendingView, ...payload };
+      // A batch of navigation events can reverse direction before the slide changes.
+      const slideDifference = pendingView.slideIndex - state.activeView.slideIndex;
       return {
         ...state,
         activeView: { ...state.activeView, ...pendingView },
+        navigationDirection: Math.sign(slideDifference) || state.navigationDirection,
         pendingView,
       };
     }
