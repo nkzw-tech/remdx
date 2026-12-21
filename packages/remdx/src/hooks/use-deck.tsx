@@ -15,17 +15,17 @@ export default function useDeck(): DeckControls {
   if (!deck) {
     throw new Error('remdx: useDeck() must be called inside a <Deck>.');
   }
-  const { activeView, goToSlide, navigationDirection, slideCount, stepBackward, stepForward } =
+  const { activeView, advanceSlide, goToSlide, navigationDirection, regressSlide, slideCount } =
     deck;
   return useMemo(
     () => ({
       direction: navigationDirection,
       goToSlide,
-      nextSlide: stepForward,
-      previousSlide: stepBackward,
+      nextSlide: advanceSlide,
+      previousSlide: regressSlide,
       slideCount,
       slideIndex: activeView.slideIndex,
     }),
-    [activeView.slideIndex, goToSlide, navigationDirection, slideCount, stepBackward, stepForward],
+    [activeView.slideIndex, advanceSlide, goToSlide, navigationDirection, regressSlide, slideCount],
   );
 }

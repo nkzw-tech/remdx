@@ -200,8 +200,6 @@ function context(index: number, direction = 1, preset = transition): Context {
     pendingView: { slideIndex: index, stepIndex: 0 },
     regressSlide: vi.fn(),
     slideCount: 2,
-    stepBackward: vi.fn(),
-    stepForward: vi.fn(),
     transition: preset,
   };
 }

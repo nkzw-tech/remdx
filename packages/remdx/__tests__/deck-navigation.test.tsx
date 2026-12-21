@@ -149,6 +149,28 @@ test.each([
 });
 
 test.each([
+  ['/slide-3', ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft'], '/slide-1', 'First', -1],
+  ['/slide-1', ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight'], '/slide-3', 'Third', 1],
+  ['/slide-1', ['ArrowRight', 'ArrowRight', 'ArrowLeft'], '/slide-2', 'Second', 1],
+  ['/slide-3', ['ArrowLeft', 'ArrowLeft', 'ArrowRight'], '/slide-2', 'Second', -1],
+] as const)(
+  'rapid navigation from %s with %j moves to %s',
+  async (start, keys, path, title, direction) => {
+    await mount(start);
+    await act(async () => {
+      for (const key of keys) {
+        document.body.dispatchEvent(
+          new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key }),
+        );
+      }
+    });
+    expect(activeSlide().querySelector('p')?.textContent).toBe(title);
+    expect(window.location.pathname).toBe(path);
+    expect(controls.direction).toBe(direction);
+  },
+);
+
+test.each([
   ['input', {}],
   ['textarea', {}],
   ['select', {}],

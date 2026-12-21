@@ -26,14 +26,14 @@ const initialDeckState: DeckState = {
   },
 };
 
+type DeckActionPayload = Partial<DeckView> & { maxSlideIndex?: number };
+
 type ReducerActions =
-  | { payload: Partial<DeckView>; type: 'INITIALIZE_TO' }
-  | { payload: Partial<DeckView>; type: 'SKIP_TO' }
-  | { payload?: undefined; type: 'STEP_FORWARD' }
-  | { payload?: undefined; type: 'STEP_BACKWARD' }
-  | { payload?: undefined; type: 'ADVANCE_SLIDE' }
-  | { payload?: Pick<DeckView, 'stepIndex'>; type: 'REGRESS_SLIDE' }
-  | { payload?: Partial<DeckView>; type: 'COMMIT_TRANSITION' }
+  | { payload: DeckActionPayload; type: 'INITIALIZE_TO' }
+  | { payload: DeckActionPayload; type: 'SKIP_TO' }
+  | { payload?: DeckActionPayload; type: 'ADVANCE_SLIDE' }
+  | { payload?: DeckActionPayload; type: 'REGRESS_SLIDE' }
+  | { payload?: DeckActionPayload; type: 'COMMIT_TRANSITION' }
   | { payload?: undefined; type: 'CANCEL_TRANSITION' };
 
 export function deckReducer(state: DeckState, { payload = {}, type }: ReducerActions) {
@@ -58,34 +58,21 @@ export function deckReducer(state: DeckState, { payload = {}, type }: ReducerAct
         pendingView,
       };
     }
-    case 'STEP_FORWARD':
+    case 'ADVANCE_SLIDE': {
+      const nextSlideIndex = state.pendingView.slideIndex + 1;
       return {
         ...state,
         navigationDirection: 1,
         pendingView: {
           ...state.pendingView,
-          stepIndex: (state.pendingView.stepIndex ?? 0) + 1,
-        },
-      };
-    case 'STEP_BACKWARD':
-      return {
-        ...state,
-        navigationDirection: -1,
-        pendingView: {
-          ...state.pendingView,
-          stepIndex: (state.pendingView.stepIndex ?? 0) - 1,
-        },
-      };
-    case 'ADVANCE_SLIDE':
-      return {
-        ...state,
-        navigationDirection: 1,
-        pendingView: {
-          ...state.pendingView,
-          slideIndex: state.pendingView.slideIndex + 1,
+          slideIndex:
+            payload?.maxSlideIndex === undefined
+              ? nextSlideIndex
+              : Math.min(nextSlideIndex, payload.maxSlideIndex),
           stepIndex: 0,
         },
       };
+    }
     case 'REGRESS_SLIDE':
       return {
         ...state,
@@ -98,9 +85,12 @@ export function deckReducer(state: DeckState, { payload = {}, type }: ReducerAct
       };
     case 'COMMIT_TRANSITION': {
       const pendingView = { ...state.pendingView, ...payload };
+      // A batch of navigation events can reverse direction before the slide changes.
+      const slideDifference = pendingView.slideIndex - state.activeView.slideIndex;
       return {
         ...state,
         activeView: { ...state.activeView, ...pendingView },
+        navigationDirection: Math.sign(slideDifference) || state.navigationDirection,
         pendingView,
       };
     }
@@ -114,7 +104,7 @@ export function deckReducer(state: DeckState, { payload = {}, type }: ReducerAct
   }
 }
 
-export default function useDeckState() {
+export default function useDeckState(slideCount = Infinity) {
   const [{ activeView, initialized, navigationDirection, pendingView }, dispatch] = useReducer(
     deckReducer,
     initialDeckState,
@@ -127,7 +117,11 @@ export default function useDeckState() {
     pendingView,
     ...useMemo(
       () => ({
-        advanceSlide: () => dispatch({ type: 'ADVANCE_SLIDE' }),
+        advanceSlide: () =>
+          dispatch({
+            payload: { maxSlideIndex: Math.max(0, slideCount - 1) },
+            type: 'ADVANCE_SLIDE',
+          }),
         cancelTransition: () => dispatch({ type: 'CANCEL_TRANSITION' }),
         commitTransition: (payload?: Partial<DeckView>) =>
           dispatch({ payload, type: 'COMMIT_TRANSITION' }),
@@ -135,10 +129,8 @@ export default function useDeckState() {
         regressSlide: (payload?: Pick<DeckView, 'stepIndex'>) =>
           dispatch({ payload, type: 'REGRESS_SLIDE' }),
         skipTo: (payload: Partial<DeckView>) => dispatch({ payload, type: 'SKIP_TO' }),
-        stepBackward: () => dispatch({ type: 'STEP_BACKWARD' }),
-        stepForward: () => dispatch({ type: 'STEP_FORWARD' }),
       }),
-      [dispatch],
+      [dispatch, slideCount],
     ),
   };
 }
