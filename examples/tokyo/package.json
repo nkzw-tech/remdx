@@ -1,6 +1,6 @@
 {
   "name": "@nkzw/remdx-tokyo-example",
-  "version": "21.1.1",
+  "version": "22.0.0",
   "private": true,
   "description": "Beautiful Minimalist React & MDX Presentations",
   "author": "Christoph Nakazawa <christoph.pojer@gmail.com>",
@@ -15,7 +15,7 @@
     "dev": "vp dev"
   },
   "dependencies": {
-    "@nkzw/design": "1.0.0",
+    "@nkzw/design": "1.0.1",
     "@nkzw/remdx": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

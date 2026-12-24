@@ -18,5 +18,5 @@ peerDependencyRules:
     react-dom: '*'
     vite: '*'
 minimumReleaseAgeExclude:
-  - '@nkzw/design@1.0.0'
+  - '@nkzw/design@1.0.1'
   - '@nkzw/oxlint-config@3.0.0'

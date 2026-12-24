@@ -221,8 +221,8 @@ importers:
   examples/tokyo:
     dependencies:
       '@nkzw/design':
-        specifier: 1.0.0
-        version: 1.0.0(@nkzw/remdx@packages+remdx)(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 1.0.1
+        version: 1.0.1(@nkzw/remdx@packages+remdx)(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@nkzw/remdx':
         specifier: workspace:*
         version: link:../../packages/remdx
@@ -509,13 +509,13 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@nkzw/design@1.0.0':
-    resolution: {integrity: sha512-lAcL3luUWpZ1ZLU49Na6s2zfAXBTi57RsRZrodMjrRcwvLycRabr1kKEHCuElzDvQjTAl4Pl51A8/39Hp+lWYg==}
+  '@nkzw/design@1.0.1':
+    resolution: {integrity: sha512-8l22HOSWJS2HBF5Uvbnm+yokcDRiAbmcmnKlKOubbT6f4rX3HoK4F2nlxMHxyyVgoawDWIEi6IcZq5U6SQTLlw==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
-      '@nkzw/design-editor': ^1.0.0
-      '@nkzw/remdx': ^21.1.1
+      '@nkzw/design-editor': ^1.0.1
+      '@nkzw/remdx': ^21.1.1 || ^22.0.0
       react: ^19.0.0
       react-dom: ^19.0.0
     peerDependenciesMeta:
@@ -2980,7 +2980,7 @@ snapshots:
       '@types/react': 19.3.0
       react: 19.3.0
 
-  '@nkzw/design@1.0.0(@nkzw/remdx@packages+remdx)(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@nkzw/design@1.0.1(@nkzw/remdx@packages+remdx)(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@clack/prompts': 1.9.0

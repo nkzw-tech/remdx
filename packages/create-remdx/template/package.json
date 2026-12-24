@@ -1,6 +1,6 @@
 {
   "name": "remdx-template",
-  "version": "21.1.1",
+  "version": "22.0.0",
   "type": "module",
   "scripts": {
     "build": "vp build",
@@ -8,13 +8,13 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@nkzw/design": "1.0.0",
-    "@nkzw/remdx": "^21.1.1",
+    "@nkzw/design": "1.0.1",
+    "@nkzw/remdx": "^22.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@nkzw/vite-plugin-remdx": "*",
+    "@nkzw/vite-plugin-remdx": "^22.0.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.1.2",
