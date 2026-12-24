@@ -14,6 +14,9 @@ export default defineConfig({
     singleQuote: true,
   },
   plugins: [remdx(), react({ compiler: true })],
+  resolve: {
+    dedupe: ['@nkzw/remdx', 'react', 'react-dom'],
+  },
   staged: {
     '*': 'vp check --fix',
   },

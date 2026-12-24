@@ -4,13 +4,22 @@ export { Components } from './Components.tsx';
 export { Themes } from './Themes.tsx';
 
 --
-
 image: tokyo.jpg
-
+theme: cover
 --
 
 # Welcome to ReMDX
 
 ---
 
-# Slide 2
+# Tokyo sights
+
+```tsx
+const stops = sights.slice(0, 3);
+```
+
+<ul>
+  {sights.slice(0, 3).map(({ name }) => (
+    <li key={name}>{name}</li>
+  ))}
+</ul>

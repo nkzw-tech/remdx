@@ -13,10 +13,9 @@
   <body>
     <div id="app"></div>
     <script type="module">
-      import '@nkzw/remdx/style.css';
-      import { render } from '@nkzw/remdx';
+      import { render } from '@nkzw/design/remdx';
 
-      render(document.getElementById('app'), import('./slides.re.mdx'));
+      void render(document.getElementById('app'), import('./slides.re.mdx'));
     </script>
   </body>
 </html>

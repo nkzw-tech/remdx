@@ -15,6 +15,7 @@
     "dev": "vp dev"
   },
   "dependencies": {
+    "@nkzw/design": "1.0.0",
     "@nkzw/remdx": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

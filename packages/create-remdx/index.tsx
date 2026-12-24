@@ -103,7 +103,7 @@ async function create() {
     pkg.packageManager = packageManager;
   }
 
-  write('package.json', JSON.stringify(pkg, null, 2));
+  write('package.json', JSON.stringify(pkg, null, 2) + '\n');
 
   const related = path.relative(cwd, root);
 

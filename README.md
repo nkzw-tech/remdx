@@ -10,6 +10,8 @@ Create beautiful minimalist presentations with React & MDX.
 
 ## Setup
 
+New presentations use [Apollo](https://design.nakazawa.tech/) by default. Slides follow the system appearance. Move the pointer to the top right or tab to Appearance to switch between System, Light and Dark.
+
 ```bash
 npm init remdx
 curl -fsSL https://vite.plus | bash
@@ -22,7 +24,7 @@ vp dev
 See the [Example Deck](examples/tokyo) to get started with adding ReMDX to your project:
 
 ```bash
-vp add @nkzw/remdx @nkzw/vite-plugin-remdx
+vp add @nkzw/design @nkzw/remdx @nkzw/vite-plugin-remdx
 vp add -D @vitejs/plugin-react oxc-transform-react
 ```
 
@@ -43,22 +45,23 @@ export default defineConfig({
 ```html
 <div id="app"></div>
 <script type="module">
-  import '@nkzw/remdx/style.css';
-  import { render } from '@nkzw/remdx';
+  import { render } from '@nkzw/design/remdx';
 
-  render(document.getElementById('app'), import('./slides.re.mdx'));
+  void render(document.getElementById('app'), import('./slides.re.mdx'));
 </script>
 ```
 
 Then create your `slides.re.mdx` and start the dev server via `vp dev`.
+
+To adopt Apollo in an existing presentation, install `@nkzw/design`, remove the `@nkzw/remdx/style.css` import and switch the renderer import as shown above. For a fixed appearance, pass `{ appearance: 'dark', appearancePicker: false }` as the third argument to `render`. You can keep using the standalone renderer from `@nkzw/remdx` with your own styles.
 
 ## Usage
 
 - Individual slides are separated by three dashes: `---`.
 - Front matter blocks can be inserted at the top of a slide and separated from the slide content by two dashes: `--`. The theme can be set via `theme: <name>`, and background images can be set via `image: <url>`, referring to images in the `public/` folder.
 - You can export a set of HTML and custom components using `export { Components } from './Components'`. The `Components.tsx` file should export an object with component names mapping to their implementation as default export.
-- ReMDX provides a default theme, but you can leave it out and bring your own or customize styles via
-- Code blocks are styled via [`shiki`](https://shiki.style/) and support syntax highlighting via [CSS variables](https://github.com/nkzw-tech/remdx/blob/main/packages/remdx/style.css).
+- Export `Themes` and `Transitions` from the deck to override Apollo’s defaults. Set `transition: none` in slide front matter to skip the reveal on that slide.
+- Apollo uses Fira Code for code blocks and switches syntax highlighting with the presentation’s appearance.
 - The inbuilt image component used for inline images via Markdown syntax (for example: `![Tokyo in the Dark](dark.jpg?height=60vh&borderRadius=20px)`) can be styled by passing CSS properties to the query string.
 - If you are using ReMDX for presentations and you like it, please add a slide or note at the end saying "Made with [ReMDX](https://github.com/nkzw-tech/remdx)". If you can, share the source of your slide deck with the community.
 

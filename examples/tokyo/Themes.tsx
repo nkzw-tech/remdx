@@ -1,11 +1,13 @@
-export const Themes = {
-  dark: {
-    backgroundColor: `var(--text-color)`,
-    color: `var(--background-color)`,
-  },
+import type { Themes as DeckThemes } from '@nkzw/remdx';
 
-  default: {
-    backgroundColor: `var(--background-color)`,
-    color: `var(--text-color)`,
+export const Themes = {
+  cover: {
+    backgroundBlendMode: 'multiply',
+    backgroundColor: '#777985',
+    color: '#fff',
   },
-};
+  dark: {
+    backgroundColor: '#141414',
+    color: '#e6e6e6',
+  },
+} satisfies DeckThemes;
